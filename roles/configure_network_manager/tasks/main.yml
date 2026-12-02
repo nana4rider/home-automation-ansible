@@ -12,3 +12,74 @@
     no_extra_spaces: true
   notify:
     - Restart NetworkManager Service
+
+- name: Get NetworkManager connections
+  ansible.builtin.command:
+    argv:
+      - nmcli
+      - --terse
+      - --fields
+      - NAME,TYPE,DEVICE
+      - connection
+      - show
+  register: configure_network_manager_connections
+  changed_when: false
+
+- name: Select first Wi-Fi connection
+  ansible.builtin.set_fact:
+    configure_network_manager_wifi_connection: >-
+      {{ configure_network_manager_connections.stdout_lines
+      | select('search', '^[^:]+:' ~ configure_network_manager_wifi_type ~ ':')
+      | first | default('') }}
+  changed_when: false
+
+- name: Show selected Wi-Fi device
+  ansible.builtin.debug:
+    msg: "Selected Wi-Fi device: {{ configure_network_manager_wifi_connection.split(':')[2] }}"
+  when:
+    - configure_network_manager_wifi_connection | length > 0
+
+- name: Get power saving setting for first Wi-Fi connection
+  ansible.builtin.command:
+    argv:
+      - nmcli
+      - --get-values
+      - "{{ configure_network_manager_wifi_type }}.powersave"
+      - connection
+      - show
+      - "{{ configure_network_manager_wifi_connection.split(':')[0] }}"
+  when:
+    - configure_network_manager_wifi_connection | length > 0
+  register: configure_network_manager_wifi_power_save_settings
+  changed_when: false
+
+- name: Get current Wi-Fi power saving state
+  ansible.builtin.command:
+    argv:
+      - /usr/sbin/iw
+      - dev
+      - "{{ configure_network_manager_wifi_connection.split(':')[2] }}"
+      - get
+      - power_save
+  register: configure_network_manager_wifi_power_save_state
+  when:
+    - configure_network_manager_wifi_connection | length > 0
+  changed_when: false
+
+- name: Disable power saving on active Wi-Fi connection
+  become: true
+  ansible.builtin.command:
+    argv:
+      - nmcli
+      - connection
+      - modify
+      - "{{ configure_network_manager_wifi_connection.split(':')[0] }}"
+      - "{{ configure_network_manager_wifi_type }}.powersave"
+      - "2"
+  when:
+    - configure_network_manager_wifi_connection | length > 0
+    - configure_network_manager_wifi_power_save_settings.stdout | trim != '2'
+    - >-
+      configure_network_manager_wifi_power_save_state.stdout | trim
+      == 'Power save: on'
+  changed_when: true

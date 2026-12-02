@@ -1,2 +1,3 @@
 ---
 configure_network_manager_autoconnect_retries: 0
+configure_network_manager_wifi_type: 802-11-wireless
