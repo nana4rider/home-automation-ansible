@@ -1,6 +1,6 @@
 ---
-- name: Setup Raspberry Pi OctoPi
-  hosts: raspberrypi_octopi
+- name: Setup OctoPi
+  hosts: octopi
   roles:
     - role: configure_network_manager
       tags: configure_network_manager

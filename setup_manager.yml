@@ -1,6 +1,6 @@
 ---
-- name: Setup Raspberry Pi Manager
-  hosts: raspberrypi_manager
+- name: Setup Manager
+  hosts: manager
   roles:
     - role: configure_cmdline_txt
       tags: configure_cmdline_txt

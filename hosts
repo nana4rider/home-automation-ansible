@@ -1,8 +1,8 @@
 [asusrouter]
 asusrouter.com
 
-[raspberrypi_manager]
+[manager]
 manager.home
 
-[raspberrypi_octopi]
+[octopi]
 octopi.home
