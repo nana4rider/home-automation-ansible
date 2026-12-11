@@ -1,0 +1,21 @@
+---
+- name: Copy Alloy configuration
+  ansible.builtin.copy:
+    src: "{{ monitoring_repository_dir }}/alloy/config_manager.alloy"
+    dest: "{{ manager_setup_monitoring_config_dir }}/alloy/config.alloy"
+    mode: "0600"
+  notify: Deploy Alloy configuration
+
+- name: Copy Loki configuration
+  ansible.builtin.copy:
+    src: "{{ monitoring_repository_dir }}/loki/loki.yml"
+    dest: "{{ manager_setup_monitoring_config_dir }}/loki/loki.yml"
+    mode: "0600"
+  notify: Deploy Loki configuration
+
+- name: Copy Grafana configuration
+  ansible.builtin.copy:
+    src: "{{ monitoring_repository_dir }}/grafana/grafana.ini"
+    dest: "{{ manager_setup_monitoring_config_dir }}/grafana/grafana.ini"
+    mode: "0600"
+  notify: Deploy Grafana configuration

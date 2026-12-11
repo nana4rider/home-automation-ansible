@@ -27,6 +27,8 @@
       tags: manager_setup_config
     - role: manager_setup_app
       tags: manager_setup_app
+    - role: manager_setup_monitoring
+      tags: manager_setup_monitoring
 
     - role: cleanup
       tags: cleanup

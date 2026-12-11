@@ -1,0 +1,21 @@
+---
+- name: Deploy Alloy configuration
+  ansible.builtin.command:
+    argv:
+      - "{{ manager_setup_monitoring_deploy_script }}"
+      - alloy
+  changed_when: true
+
+- name: Deploy Loki configuration
+  ansible.builtin.command:
+    argv:
+      - "{{ manager_setup_monitoring_deploy_script }}"
+      - loki
+  changed_when: true
+
+- name: Deploy Grafana configuration
+  ansible.builtin.command:
+    argv:
+      - "{{ manager_setup_monitoring_deploy_script }}"
+      - grafana
+  changed_when: true
