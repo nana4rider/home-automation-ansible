@@ -5,3 +5,5 @@
   roles:
     - role: homeassistant_setup_monitoring
       tags: homeassistant_setup_monitoring
+    - role: homeassistant_setup_pc2mqtt
+      tags: homeassistant_setup_pc2mqtt

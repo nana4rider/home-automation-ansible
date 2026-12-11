@@ -1,0 +1,3 @@
+---
+homeassistant_setup_pc2mqtt_app_slug: 453aaa57_pc2mqtt
+homeassistant_setup_pc2mqtt_config_dir: "/addon_configs/{{ homeassistant_setup_pc2mqtt_app_slug }}"

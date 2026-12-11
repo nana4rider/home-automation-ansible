@@ -1,0 +1,9 @@
+---
+- name: Restart Home Assistant PC2MQTT app
+  ansible.builtin.command:
+    argv:
+      - ha
+      - apps
+      - restart
+      - "{{ homeassistant_setup_pc2mqtt_app_slug }}"
+  changed_when: true
