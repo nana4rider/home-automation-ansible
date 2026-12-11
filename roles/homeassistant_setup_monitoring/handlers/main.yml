@@ -1,3 +1,9 @@
 ---
 - name: Restart Home Assistant Alloy app
-  ansible.builtin.include_tasks: restart_alloy.yml
+  ansible.builtin.command:
+    argv:
+      - ha
+      - apps
+      - restart
+      - "{{ homeassistant_setup_monitoring_app_slug }}"
+  changed_when: true

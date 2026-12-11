@@ -1,3 +1,4 @@
 ---
 homeassistant_setup_monitoring_config_src: "{{ monitoring_repository_dir }}/alloy/config_hass.alloy"
 homeassistant_setup_monitoring_config_dest: /homeassistant/alloy/config.alloy
+homeassistant_setup_monitoring_app_slug: app_6b3a3951_grafana_alloy
