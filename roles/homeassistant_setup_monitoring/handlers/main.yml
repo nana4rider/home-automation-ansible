@@ -1,0 +1,3 @@
+---
+- name: Restart Home Assistant Alloy app
+  ansible.builtin.include_tasks: restart_alloy.yml

@@ -1,0 +1,27 @@
+---
+- name: Get Home Assistant apps
+  ansible.builtin.command:
+    argv:
+      - ha
+      - apps
+      - list
+      - --raw-json
+  register: homeassistant_setup_monitoring_apps
+  changed_when: false
+
+- name: Find Alloy app slug
+  ansible.builtin.set_fact:
+    homeassistant_setup_monitoring_app_slug: >-
+      {{ (homeassistant_setup_monitoring_apps.stdout | from_json).data.addons
+      | selectattr('slug', 'search', 'grafana_alloy')
+      | map(attribute='slug') | first | default('') }}
+  failed_when: homeassistant_setup_monitoring_app_slug | length == 0
+
+- name: Restart Alloy app
+  ansible.builtin.command:
+    argv:
+      - ha
+      - apps
+      - restart
+      - "{{ homeassistant_setup_monitoring_app_slug }}"
+  changed_when: true

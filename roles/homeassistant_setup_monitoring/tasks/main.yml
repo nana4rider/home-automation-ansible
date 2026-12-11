@@ -1,0 +1,7 @@
+---
+- name: Copy Alloy configuration to Home Assistant
+  ansible.builtin.copy:
+    src: "{{ homeassistant_setup_monitoring_config_src }}"
+    dest: "{{ homeassistant_setup_monitoring_config_dest }}"
+    mode: "0644"
+  notify: Restart Home Assistant Alloy app

@@ -1,6 +1,9 @@
 [asusrouter]
 asusrouter.com
 
+[homeassistant]
+hass.home
+
 [manager]
 manager.home
 

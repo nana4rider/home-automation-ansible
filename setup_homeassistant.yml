@@ -1,0 +1,7 @@
+---
+- name: Setup Home Assistant
+  hosts: homeassistant
+  gather_facts: false
+  roles:
+    - role: homeassistant_setup_monitoring
+      tags: homeassistant_setup_monitoring
