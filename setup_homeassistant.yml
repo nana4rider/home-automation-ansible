@@ -7,3 +7,5 @@
       tags: homeassistant_setup_monitoring
     - role: homeassistant_setup_pc2mqtt
       tags: homeassistant_setup_pc2mqtt
+    - role: homeassistant_update_floorplan
+      tags: homeassistant_update_floorplan

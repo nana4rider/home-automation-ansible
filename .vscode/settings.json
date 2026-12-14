@@ -23,5 +23,6 @@
   },
   "[env]": {
     "editor.defaultFormatter": "IronGeek.vscode-env"
-  }
+  },
+  "yaml.customTags": ["!vault"]
 }
