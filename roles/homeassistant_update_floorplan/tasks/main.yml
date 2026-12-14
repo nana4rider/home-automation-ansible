@@ -4,3 +4,4 @@
     src: "{{ homeassistant_update_floorplan_build_dir }}/"
     dest: "{{ homeassistant_update_floorplan_config_dir }}/"
     mode: "0644"
+  notify: Trigger Home Assistant floorplan update webhook

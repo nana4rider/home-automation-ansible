@@ -1,0 +1,6 @@
+---
+- name: Trigger Home Assistant floorplan update webhook
+  ansible.builtin.uri:
+    url: "{{ homeassistant_update_floorplan_webhook_url }}"
+    method: POST
+    status_code: 202
