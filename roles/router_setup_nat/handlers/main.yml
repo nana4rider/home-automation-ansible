@@ -1,0 +1,4 @@
+---
+- name: Restart firewall
+  ansible.builtin.raw: "service restart_firewall"
+  changed_when: true

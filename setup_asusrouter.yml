@@ -7,6 +7,8 @@
       tags: router_install_ansible_runtime
     - role: router_setup_dnsmasq
       tags: router_setup_dnsmasq
+    - role: router_setup_nat
+      tags: router_setup_nat
     - role: router_install_node_exporter
       tags: router_install_node_exporter
     - role: router_install_smartctl_exporter

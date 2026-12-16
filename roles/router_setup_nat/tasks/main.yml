@@ -1,0 +1,14 @@
+---
+- name: Transfer nat-rules.conf
+  ansible.builtin.copy:
+    src: "{{ router_config_src_root }}{{ router_setup_nat_conf_target_path }}"
+    dest: "{{ router_setup_nat_conf_target_path }}"
+    mode: "0666"
+  notify: Restart firewall
+
+- name: Transfer nat-start script
+  ansible.builtin.copy:
+    src: "{{ router_config_src_root }}{{ router_setup_nat_script_target_path }}"
+    dest: "{{ router_setup_nat_script_target_path }}"
+    mode: "0755"
+  notify: Restart firewall

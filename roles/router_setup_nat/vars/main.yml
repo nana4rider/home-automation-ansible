@@ -1,0 +1,3 @@
+---
+router_setup_nat_conf_target_path: /jffs/configs/nat-rules.conf
+router_setup_nat_script_target_path: /jffs/scripts/nat-start
