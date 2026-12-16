@@ -1,7 +1,7 @@
 ---
 - name: Transfer floorplan build files to Home Assistant
   ansible.builtin.copy:
-    src: "{{ homeassistant_update_floorplan_src_dir }}/"
-    dest: "{{ homeassistant_update_floorplan_config_dir }}/"
+    src: "{{ homeassistant_setup_floorplan_src_dir }}/"
+    dest: "{{ homeassistant_setup_floorplan_config_dir }}/"
     mode: "0644"
   notify: Trigger Home Assistant floorplan update webhook
