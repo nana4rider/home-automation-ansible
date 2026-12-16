@@ -13,13 +13,16 @@
     "editor.defaultFormatter": "yzhang.markdown-all-in-one"
   },
   "[ignore]": {
-    "editor.defaultFormatter": "foxundermoon.shell-format"
+    "editor.defaultFormatter": "mkhl.shfmt",
+    "editor.insertSpaces": true
   },
   "[shellscript]": {
-    "editor.defaultFormatter": "foxundermoon.shell-format"
+    "editor.defaultFormatter": "mkhl.shfmt",
+    "editor.insertSpaces": true
   },
   "[properties]": {
-    "editor.defaultFormatter": "foxundermoon.shell-format"
+    "editor.defaultFormatter": "mkhl.shfmt",
+    "editor.insertSpaces": true
   },
   "[env]": {
     "editor.defaultFormatter": "IronGeek.vscode-env"
