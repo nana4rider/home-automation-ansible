@@ -1,2 +1,3 @@
 ---
+router_setup_dnsmasq_src_path: "{{ playbook_dir }}/../asuswrt-merlin-config/jffs/configs/dnsmasq.conf.add"
 router_setup_dnsmasq_target_path: /jffs/configs/dnsmasq.conf.add
