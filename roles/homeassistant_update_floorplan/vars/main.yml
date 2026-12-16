@@ -1,5 +1,5 @@
 ---
-homeassistant_update_floorplan_build_dir: "{{ playbook_dir }}/../floorplan/homeassistant"
+homeassistant_update_floorplan_src_dir: "{{ playbook_dir }}/../floorplan/homeassistant"
 homeassistant_update_floorplan_webhook_url: !vault |
   $ANSIBLE_VAULT;1.1;AES256
   62333565643362666261336339356565326333396664643535333066363863626133303366373066
