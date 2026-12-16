@@ -1,7 +1,6 @@
 ---
 authorized_key_names:
   - deploy-webhook
-  - hass.home
 ssh_key_name: manager.home
 
 add_cmdline_txt_items:
