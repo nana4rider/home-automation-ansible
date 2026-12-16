@@ -1,4 +1,5 @@
 ---
 ansible_python_interpreter: /opt/bin/python
+router_config_src_root: "{{ playbook_dir }}/../asuswrt-merlin-config"
 router_app_dir: /tmp/mnt/sda1/app
 router_post_mount_script: /jffs/scripts/post-mount

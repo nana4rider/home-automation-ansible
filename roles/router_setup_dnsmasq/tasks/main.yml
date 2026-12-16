@@ -1,7 +1,7 @@
 ---
 - name: Transfer dnsmasq.conf
   ansible.builtin.copy:
-    src: "{{ router_setup_dnsmasq_src_path }}"
+    src: "{{ router_config_src_root }}{{ router_setup_dnsmasq_target_path }}"
     dest: "{{ router_setup_dnsmasq_target_path }}"
     mode: "0666"
   notify: Restart dnsmasq
