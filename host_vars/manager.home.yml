@@ -1,7 +1,7 @@
 ---
-authorized_key_names:
+configure_ssh_authorized_key_names:
   - deploy-webhook
-ssh_key_name: manager.home
+configure_ssh_key_name: manager.home
 
 add_cmdline_txt_items:
   - "cgroup_enable=cpuset"

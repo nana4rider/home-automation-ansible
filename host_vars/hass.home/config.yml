@@ -1,0 +1,3 @@
+---
+configure_ssh_dir: /homeassistant/.ssh
+configure_ssh_key_name: hass.home

@@ -3,6 +3,9 @@
   hosts: homeassistant
   gather_facts: false
   roles:
+    - role: configure_ssh
+      tags: configure_ssh
+
     - role: homeassistant_setup_monitoring
       tags: homeassistant_setup_monitoring
     - role: homeassistant_setup_pc2mqtt
