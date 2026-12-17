@@ -2,7 +2,14 @@ repos:
   - repo: local
     hooks:
       - id: ansible-lint
-        name: ansible-lint (local)
+        name: ansible-lint
         entry: ansible-lint
         language: system
         types: [yaml]
+        pass_filenames: false
+      - id: ssh-private-keys-encrypted
+        name: SSH private keys must be Ansible Vault encrypted
+        entry: sh scripts/check_ssh_private_keys_vault.sh
+        language: system
+        files: ^files/[^/]+/ssh/[^/]+/id_[^/]+$
+        exclude: \.pub$
