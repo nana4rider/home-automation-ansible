@@ -4,7 +4,7 @@ set -eu
 
 failed=0
 
-for path do
+for path; do
     [ -f "$path" ] || continue
 
     IFS= read -r first_line <"$path" || :
